@@ -1,31 +1,31 @@
-# Implementation Plan - Retro Widget Polish & Icon
+# Plano de Implementação - Ação de Toque Infalível (Proxy Activity)
 
-Increase the visibility of the clock characters and create a new retro-style launcher icon to match the widget's aesthetic.
+Implementar uma atividade intermediária invisível para garantir que o widget abra o relógio e a agenda em dispositivos com restrições severas (Poco/Xiaomi).
 
-## User Review Required
+## Mudanças Propostas
 
-> [!NOTE]
-> I will increase the font sizes for better readability. Specifically, the time will be increased to **42sp** and the date/weekday to **20sp**.
-> I will also design a new vector icon that resembles a retro flip clock to replace the default Android icon.
+### 1. Novo Componente: Proxy Activity
 
-## Proposed Changes
+#### [NOVO] [WidgetActionActivity.kt](file:///home/elias/AndroidStudioProjects/MyDateTime/app/src/main/java/com/example/mydatetime/WidgetActionActivity.kt)
+- Criar uma Activity que não possui interface (transparente).
+- No `onCreate`, ler um parâmetro ("action") e disparar o app correspondente (Relógio ou Calendário).
+- Finalizar a si mesma (`finish()`) imediatamente após o disparo.
 
-### Resources
+### 2. Configuração do Sistema
 
-#### [MODIFY] [retro_clock_layout.xml](file:///home/elias/AndroidStudioProjects/MyDateTime/app/src/main/res/layout/retro_clock_layout.xml)
-- Increase Time `textSize` from `32sp` to `42sp`.
-- Increase Date/Weekday `textSize` from `14sp` to `20sp`.
+#### [MODIFICAR] [AndroidManifest.xml](file:///home/elias/AndroidStudioProjects/MyDateTime/app/src/main/AndroidManifest.xml)
+- Registrar a `WidgetActionActivity`.
+- Aplicar o tema `@android:style/Theme.Translucent.NoTitleBar` para que ela seja invisível ao usuário.
 
-#### [MODIFY] [ic_launcher_background.xml](file:///home/elias/AndroidStudioProjects/MyDateTime/app/src/main/res/drawable/ic_launcher_background.xml)
-- Update background to a dark grey solid color (`#1A1A1A`) to match the retro theme.
+### 3. Atualização do Widget
 
-#### [MODIFY] [ic_launcher_foreground.xml](file:///home/elias/AndroidStudioProjects/MyDateTime/app/src/main/res/drawable/ic_launcher_foreground.xml)
-- Create a new vector graphic representing a retro flip clock (two cards with a horizontal cut).
+#### [MODIFICAR] [RetroClockWidget.kt](file:///home/elias/AndroidStudioProjects/MyDateTime/app/src/main/java/com/example/mydatetime/RetroClockWidget.kt)
+- Alterar as ações de clique para abrir a nossa `WidgetActionActivity` em vez de tentar abrir os apps de sistema diretamente.
+- Passar o extra `"action" = "clock"` ou `"action" = "calendar"`.
 
----
+## Plano de Verificação
 
-### Verification Plan
-
-#### Manual Verification
-- Deploy the app and check the new launcher icon.
-- Add/Resize the widget to verify the larger fonts look good and fit the 4x1 area.
+### Verificação Manual
+- Instalar a nova versão.
+- Tocar no relógio: A `WidgetActionActivity` deve abrir (invisivelmente) e disparar o Relógio.
+- Tocar na data: A `WidgetActionActivity` deve abrir e disparar a Agenda.

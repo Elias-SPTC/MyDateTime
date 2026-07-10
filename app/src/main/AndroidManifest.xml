@@ -35,6 +35,15 @@
                 android:resource="@xml/retro_clock_widget_info" />
         </receiver>
 
+        <!-- Proxy Activity for Widget Actions -->
+        <activity
+            android:name=".WidgetActionActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:launchMode="singleInstance" />
+
     </application>
 
 </manifest>
