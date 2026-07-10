@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Axis/Hinge background line -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M16,53h76v2h-76z" />
+
+    <!-- Left Card (1) -->
+    <path
+        android:fillColor="#2A2A2A"
+        android:pathData="M24,36h26c1.6,0 3,1.4 3,3v28c0,1.6 -1.4,3 -3,3h-26c-1.6,0 -3,-1.4 -3,-3v-28c0,-1.6 1.4,-3 3,-3z" />
+
+    <!-- Right Card (2) -->
+    <path
+        android:fillColor="#2A2A2A"
+        android:pathData="M58,36h26c1.6,0 3,1.4 3,3v28c0,1.6 -1.4,3 -3,3h-26c-1.6,0 -3,-1.4 -3,-3v-28c0,-1.6 1.4,-3 3,-3z" />
+
+    <!-- Number 1 (Left) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,44h4v18h-4z" />
+
+    <!-- Number 2 (Right) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,44h12v3h-12v6h12v9h-12v-3h8v-3h-8v-9h12v3h-8v3h4v-3z" />
+    <!-- Number 2 refined path -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,44h12v3h-12v6h12v9h-12v-3h8v-3h-8v-9z" />
+
+    <!-- Side Hinges -->
+    <path
+        android:fillColor="#444444"
+        android:pathData="M18,50h3v8h-3z M87,50h3v8h-3z" />
+
+    <!-- Central Cut Line (Prominent) -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M16,53.5h76v1h-76z" />
+
+</vector>
