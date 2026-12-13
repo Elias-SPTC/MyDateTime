@@ -39,7 +39,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-val images = arrayOf(
+val images = listOf(
     // Image generated using Gemini from the prompt "cupcake image"
     R.drawable.baked_goods_1,
     // Image generated using Gemini from the prompt "cookies images"
@@ -47,7 +47,7 @@ val images = arrayOf(
     // Image generated using Gemini from the prompt "cake images"
     R.drawable.baked_goods_3,
 )
-val imageDescriptions = arrayOf(
+val imageDescriptions = listOf(
     R.string.image1_description,
     R.string.image2_description,
     R.string.image3_description,
